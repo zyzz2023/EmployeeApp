@@ -9,10 +9,10 @@ namespace EmployeeApp.Domain.Entities
 {
     public class Employee
     {
-        private Guid Id { get; set; }
-        private string FullName { get; set; }
-        private DateTime BirthDate { get; set; }
-        private string Gender { get; set; }
+        public Guid Id { get; private set; }
+        public string FullName { get; private set; }
+        public DateTime BirthDate { get; private set; }
+        public string Gender { get; private set; }
 
         private Employee(string fullName,  DateTime birthDate, string gender)
         {

@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Dapper;
 using Npgsql;
 using EmployeeApp.Shared.Config;
+using EmployeeApp.Domain.Entities;
 
 namespace EmployeeApp.Infrastructure.Repositories
 {
@@ -22,17 +23,27 @@ namespace EmployeeApp.Infrastructure.Repositories
         public async Task CreateTableAsync()
         {
             using var connection = new NpgsqlConnection(_connectionString);
+            connection.Open();
 
             var sql = @"
                 CREATE TABLE IF NOT EXISTS Employees (
                     Id UUID PRIMARY KEY,
                     FullName VARCHAR(255) NOT NULL,
                     BirthDate DATE NOT NULL,
-                    Gender VARCHAR(10) NOT NULL,
-                    CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                    Gender VARCHAR(10) NOT NULL
                 )";
 
             await connection.ExecuteAsync(sql);
+        }
+        public async Task<int> InsertAsync(Employee employee)
+        {
+            using var connection = new NpgsqlConnection(_connectionString);
+            connection.Open();
+
+            var sql = @"INSERT INTO Employees (Id, FullName, BirthDate, Gender) 
+                    VALUES (@Id, @FullName, @BirthDate, @Gender)";
+
+            return await connection.ExecuteAsync(sql, employee);
         }
     }
 }

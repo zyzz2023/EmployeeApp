@@ -43,6 +43,11 @@ class Program
             case "1":
                 await service.CreateTableAsync();
                 break;
+            case "2":
+                if (args.Length != 4)
+                    throw new ArgumentException("Invalid arguments for mode 2");
+                await service.AddEmployeeAsync(args[1], args[2], args[3]);
+                break;
             default:
                 ShowHelp();
                 break;

@@ -10,7 +10,7 @@ namespace EmployeeApp.Domain.Interfaces
     public interface IEmployeeRepository
     {
         Task CreateTableAsync();
-        //Task<int> InsertAsync(Employee employee);
+        Task<int> InsertAsync(Employee employee);
         //Task<int> BulkInsertAsync(Employee[] employees);
         //Task<List<Employee>> GetAllAsync();
         //Task<List<Employee>> GetMaleWithFLastNameAsync();

@@ -9,7 +9,7 @@ namespace EmployeeApp.Domain.Interfaces
     public interface IEmployeeService
     {
         Task CreateTableAsync();
-        //Task AddEmployeeAsync(string fullName, string birthDate, string gender);
+        Task AddEmployeeAsync(string fullName, string birthDate, string gender);
         //Task DisplayAllEmployeesAsync();
         //Task GenerateTestDataAsync();
         //Task<TimeSpan> MeasureQueryPerformanceAsync();
