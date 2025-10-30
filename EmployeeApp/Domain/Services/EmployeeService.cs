@@ -52,6 +52,18 @@ namespace EmployeeApp.Domain.Services
                 Console.WriteLine($"Add employee failed: {ex}");
             }
         }
+        public async Task AddBulkEmployeesAsync(Employee[] employees)
+        {
+            try
+            {
+                await _employeeRepository.BulkInsertAsync(employees);
+                Console.WriteLine("Employees add successfully!");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Add employees failed: {ex}");
+            }
+        }
         public async Task DisplayAllEmployeesAsync()
         {
             try

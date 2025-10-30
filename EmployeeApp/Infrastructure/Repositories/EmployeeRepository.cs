@@ -57,5 +57,14 @@ namespace EmployeeApp.Infrastructure.Repositories
             var result = await connection.QueryAsync<Employee>(sql);
             return result.ToList();
         }
+        public async Task<int> BulkInsertAsync(Employee[] employees)
+        {
+            using var connection = new NpgsqlConnection(_connectionString);
+
+            var sql = @"INSERT INTO Employees (Id, FullName, BirthDate, Gender) 
+                VALUES (@Id, @FullName, @BirthDate, @Gender)";
+
+            return await connection.ExecuteAsync(sql, employees);
+        }
     }
 }

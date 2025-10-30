@@ -11,6 +11,15 @@ using Microsoft.Identity.Client;
 class Program
 {
     private static IServiceProvider _serviceProvider;
+    private static readonly Random _random = new Random();
+    private static readonly string[] _maleFirstNames = { "John", "Michael", "David", "Robert", "James", "William", "Richard", "Thomas", "Charles", "Daniel" };
+    private static readonly string[] _femaleFirstNames = { "Mary", "Jennifer", "Lisa", "Susan", "Margaret", "Nancy", "Karen", "Betty", "Helen", "Sandra" };
+    private static readonly string[] _lastNames = {
+    "Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis", "Rodriguez", "Martinez",
+    "Hernandez", "Lopez", "Gonzalez", "Wilson", "Anderson", "Thomas", "Taylor", "Moore", "Jackson", "Martin"};
+    private static readonly string[] _fLastNames = {
+    "Fisher", "Fletcher", "Ford", "Foster", "Fox", "Franklin", "Freeman", "Frost", "Farmer", "Fields",
+    "Fleming", "Flowers", "Forbes", "Fowler", "Francis", "French", "Fulton", "Fitzgerald", "Ferguson", "Finley"};
 
     static async Task Main(string[] args)
     {
@@ -58,6 +67,9 @@ class Program
             case "3":
                 await service.DisplayAllEmployeesAsync();
                 break;
+            case "4":
+                await GenerateTestDataAsync(service);
+                break;
             default:
                 ShowHelp();
                 break;
@@ -74,5 +86,62 @@ class Program
         Console.WriteLine("  4 - Generate test data");
         Console.WriteLine("  5 - Measure query performance");
         Console.WriteLine("  6 - Optimize database and measure performance");
+    }
+    private static async Task GenerateTestDataAsync(IEmployeeService service)
+    {
+        var employees = new List<Employee>();
+
+        Console.WriteLine("Start create 1000000 employees");
+
+        for (int i = 0; i < 1000000; i++)
+        {
+            var employee = Employee.Create(GenerateRandomName(), GenerateRandomBirthDate(), GenerateRandomGender());
+            employees.Add(employee);
+        }
+
+        for (int i = 0; i < 100; i++)
+        {
+            var employee = Employee.Create(GenerateFLastName(), GenerateRandomBirthDate(), "Male");
+            employees.Add(employee);
+        }
+
+        await service.AddBulkEmployeesAsync(employees.ToArray());
+
+        Console.WriteLine("Create succesfully");
+    }
+    private static string GenerateRandomName()
+    {
+        var gender = _random.Next(2) == 0 ? "Male" : "Female";
+        var firstNames = gender == "Male" ? _maleFirstNames : _femaleFirstNames;
+
+        var firstName = firstNames[_random.Next(firstNames.Length)];
+        var middleName = firstNames[_random.Next(firstNames.Length)];
+        var lastName = _lastNames[_random.Next(_lastNames.Length)];
+
+        return $"{lastName} {firstName} {middleName}";
+    }
+
+    private static string GenerateFLastName()
+    {
+        var firstNames = _maleFirstNames; // Для мужчин
+        var firstName = firstNames[_random.Next(firstNames.Length)];
+        var middleName = firstNames[_random.Next(firstNames.Length)];
+        var lastName = _fLastNames[_random.Next(_fLastNames.Length)];
+
+        return $"{lastName} {firstName} {middleName}";
+    }
+
+    private static DateTime GenerateRandomBirthDate()
+    {
+        var startDate = new DateTime(1950, 1, 1);
+        var endDate = new DateTime(2005, 12, 31);
+        var range = (endDate - startDate).Days;
+
+        return startDate.AddDays(_random.Next(range));
+    }
+
+    private static string GenerateRandomGender()
+    {
+        return _random.Next(2) == 0 ? "Male" : "Female";
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using EmployeeApp.Domain.Entities;
 
 namespace EmployeeApp.Domain.Interfaces
 {
@@ -11,7 +12,7 @@ namespace EmployeeApp.Domain.Interfaces
         Task CreateTableAsync();
         Task AddEmployeeAsync(string fullName, string birthDate, string gender);
         Task DisplayAllEmployeesAsync();
-        //Task GenerateTestDataAsync();
+        Task AddBulkEmployeesAsync(Employee[] employees);
         //Task<TimeSpan> MeasureQueryPerformanceAsync();
         //Task<TimeSpan> MeasureOptimizedQueryPerformanceAsync();
     }
