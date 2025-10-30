@@ -8,6 +8,8 @@ using Dapper;
 using Npgsql;
 using EmployeeApp.Shared.Config;
 using EmployeeApp.Domain.Entities;
+using Z.Dapper.Plus;
+using Microsoft.IdentityModel.Logging;
 
 namespace EmployeeApp.Infrastructure.Repositories
 {
@@ -57,14 +59,56 @@ namespace EmployeeApp.Infrastructure.Repositories
             var result = await connection.QueryAsync<Employee>(sql);
             return result.ToList();
         }
-        public async Task<int> BulkInsertAsync(Employee[] employees)
+        public async Task BulkInsertAsync(Employee[] employees)
         {
             using var connection = new NpgsqlConnection(_connectionString);
 
-            var sql = @"INSERT INTO Employees (Id, FullName, BirthDate, Gender) 
-                VALUES (@Id, @FullName, @BirthDate, @Gender)";
+            await connection.BulkInsertAsync(employees);
+        }
+        public async Task<List<Employee>> GetMaleWithFLastNameAsync()
+        {
+            using var connection = new NpgsqlConnection(_connectionString);
 
-            return await connection.ExecuteAsync(sql, employees);
+            var sql = @"SELECT Id, FullName, BirthDate, Gender 
+                    FROM Employees 
+                    WHERE Gender = 'Male' AND FullName LIKE 'F%'";
+
+            var result = await connection.QueryAsync<Employee>(sql);
+            return result.ToList();
+        }
+        public async Task<List<Employee>> OptimizedGetMaleWithFLastNameAsync()
+        {
+            using var connection = new NpgsqlConnection(_connectionString);
+
+            var sql = @"SELECT Id, FullName, BirthDate, Gender 
+                    FROM Employees 
+                    WHERE Gender = 'Male' AND FullName LIKE 'F%'";
+
+            var result = await connection.QueryAsync<Employee>(sql);
+            return result.AsList();
+        }
+
+        public async Task CreateIndexAsync()
+        {
+            using var connection = new NpgsqlConnection(_connectionString);
+            connection.Open();
+
+            var sql = @"
+                CREATE INDEX IF NOT EXISTS idx_employees_gender_name 
+                ON Employees (Gender, FullName) 
+                WHERE Gender = 'Male' AND FullName LIKE 'F%'";
+
+            await connection.ExecuteAsync(sql);
+        }
+        public async Task DeleteIndexAsync()
+        {
+            using var connection = new NpgsqlConnection(_connectionString);
+            connection.Open();
+
+            var sql = @"
+                DROP INDEX IF EXISTS idx_employees_gender_name";
+
+            await connection.ExecuteAsync(sql);
         }
     }
 }

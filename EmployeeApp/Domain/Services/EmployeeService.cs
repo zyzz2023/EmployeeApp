@@ -81,7 +81,53 @@ namespace EmployeeApp.Domain.Services
             }
             catch (Exception ex)
             {
+                Console.WriteLine($"Display employees failed: {ex}");
+            }
+        }
+        public async Task GetMaleWithFAsync()
+        {
+            try
+            {
+                var employees = await _employeeRepository.GetMaleWithFLastNameAsync();
+            }
+            catch (Exception ex)
+            {
                 Console.WriteLine($"Add employee failed: {ex}");
+            }
+        }
+        public async Task OptimizedGetMaleWithFAsync()
+        {
+            try
+            {
+                var employees = await _employeeRepository.OptimizedGetMaleWithFLastNameAsync();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Add employee failed: {ex}");
+            }
+        }
+        public async Task CreateIndexAsync()
+        {
+            try
+            {
+                await _employeeRepository.CreateIndexAsync();
+                Console.WriteLine($"Index created");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Create index failed: {ex}");
+            }
+        }
+        public async Task DeleteIndexAsync()
+        {
+            try
+            {
+                await _employeeRepository.DeleteIndexAsync();
+                Console.WriteLine($"Index deleted");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Delete index failed: {ex}");
             }
         }
     }

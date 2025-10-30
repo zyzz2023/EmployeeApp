@@ -13,7 +13,9 @@ namespace EmployeeApp.Domain.Interfaces
         Task AddEmployeeAsync(string fullName, string birthDate, string gender);
         Task DisplayAllEmployeesAsync();
         Task AddBulkEmployeesAsync(Employee[] employees);
-        //Task<TimeSpan> MeasureQueryPerformanceAsync();
-        //Task<TimeSpan> MeasureOptimizedQueryPerformanceAsync();
+        Task GetMaleWithFAsync();
+        Task OptimizedGetMaleWithFAsync();
+        Task CreateIndexAsync();
+        Task DeleteIndexAsync();
     }
 }

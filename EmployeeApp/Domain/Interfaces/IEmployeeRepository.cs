@@ -11,9 +11,11 @@ namespace EmployeeApp.Domain.Interfaces
     {
         Task CreateTableAsync();
         Task<int> InsertAsync(Employee employee);
-        Task<int> BulkInsertAsync(Employee[] employees);
+        Task BulkInsertAsync(Employee[] employees);
         Task<List<Employee>> GetAllAsync();
-        //Task<List<Employee>> GetMaleWithFLastNameAsync();
-        //Task<bool> ExistsAsync(string fullName, DateTime birthDate);
+        Task<List<Employee>> GetMaleWithFLastNameAsync();
+        Task<List<Employee>> OptimizedGetMaleWithFLastNameAsync();
+        Task CreateIndexAsync();
+        Task DeleteIndexAsync();
     }
 }
