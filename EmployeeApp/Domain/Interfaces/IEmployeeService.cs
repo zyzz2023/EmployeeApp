@@ -10,7 +10,7 @@ namespace EmployeeApp.Domain.Interfaces
     {
         Task CreateTableAsync();
         Task AddEmployeeAsync(string fullName, string birthDate, string gender);
-        //Task DisplayAllEmployeesAsync();
+        Task DisplayAllEmployeesAsync();
         //Task GenerateTestDataAsync();
         //Task<TimeSpan> MeasureQueryPerformanceAsync();
         //Task<TimeSpan> MeasureOptimizedQueryPerformanceAsync();

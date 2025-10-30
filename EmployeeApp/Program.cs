@@ -1,4 +1,5 @@
 ﻿using EmployeeApp;
+using EmployeeApp.Domain.Entities;
 using EmployeeApp.Domain.Interfaces;
 using EmployeeApp.Domain.Services;
 using EmployeeApp.Infrastructure.Repositories;
@@ -37,6 +38,7 @@ class Program
     private static async Task ExecuteCommandAsync(string[] args)
     {
         var service = _serviceProvider.GetService<IEmployeeService>();
+        var repository = _serviceProvider.GetService<IEmployeeRepository>();
 
         switch (args[0])
         {
@@ -46,7 +48,15 @@ class Program
             case "2":
                 if (args.Length != 4)
                     throw new ArgumentException("Invalid arguments for mode 2");
-                await service.AddEmployeeAsync(args[1], args[2], args[3]);
+
+                var employee = Employee.Create(args[1], DateTime.Parse(args[2]), args[3]);
+
+                await employee.SaveAsync(repository);
+
+                Console.WriteLine("Employee created and saved successfully!");
+                break;
+            case "3":
+                await service.DisplayAllEmployeesAsync();
                 break;
             default:
                 ShowHelp();

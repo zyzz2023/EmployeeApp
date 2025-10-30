@@ -45,5 +45,17 @@ namespace EmployeeApp.Infrastructure.Repositories
 
             return await connection.ExecuteAsync(sql, employee);
         }
+        public async Task<List<Employee>> GetAllAsync()
+        {
+            using var connection = new NpgsqlConnection(_connectionString);
+
+            var sql = @"SELECT DISTINCT ON (FullName, BirthDate) 
+                    Id, FullName, BirthDate, Gender 
+                    FROM Employees 
+                    ORDER BY FullName, BirthDate";
+
+            var result = await connection.QueryAsync<Employee>(sql);
+            return result.ToList();
+        }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using EmployeeApp.Domain.Exceptions;
+using EmployeeApp.Domain.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,6 +15,10 @@ namespace EmployeeApp.Domain.Entities
         public DateTime BirthDate { get; private set; }
         public string Gender { get; private set; }
 
+        private Employee()
+        {
+            
+        }
         private Employee(string fullName,  DateTime birthDate, string gender)
         {
             Id = Guid.NewGuid();
@@ -33,6 +38,10 @@ namespace EmployeeApp.Domain.Entities
                 throw new DomainException("Gender must be either 'Male' or 'Female'");
 
             return new Employee(fullName, birthDate, gender);
+        }
+        public async Task SaveAsync(IEmployeeRepository repository)
+        {
+            await repository.InsertAsync(this);
         }
         public int CalculateAge()
         {

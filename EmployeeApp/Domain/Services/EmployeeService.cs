@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using EmployeeApp.Domain.Entities;
+using System.Reflection;
 
 namespace EmployeeApp.Domain.Services
 {
@@ -45,6 +46,26 @@ namespace EmployeeApp.Domain.Services
             catch (DomainException ex)
             {
                 Console.WriteLine($"Create employee failed: {ex}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Add employee failed: {ex}");
+            }
+        }
+        public async Task DisplayAllEmployeesAsync()
+        {
+            try
+            {
+                var employees = await _employeeRepository.GetAllAsync();
+
+                foreach (var employee in employees)
+                {
+                    int age = employee.CalculateAge();
+
+                    Console.WriteLine("____________________________________________________________________________________________________________");
+                    Console.WriteLine($"{employee.FullName} | {employee.BirthDate:yyyy-MM-dd} | {employee.Gender} | {employee.CalculateAge()} years");
+                }
+                Console.WriteLine("____________________________________________________________________________________________________________");
             }
             catch (Exception ex)
             {
