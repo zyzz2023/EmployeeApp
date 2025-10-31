@@ -123,7 +123,7 @@ class Program
     {
         const int totalRecords = 1000000;
         const int maleFRecords = 100;
-        const int batchSize = 10000;
+        const int batchSize = 10000; // Размер отправляемого за один раз пакета
 
         Console.WriteLine("Starting test data generation...");
         var stopwatch = System.Diagnostics.Stopwatch.StartNew();
