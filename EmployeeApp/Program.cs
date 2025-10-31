@@ -164,7 +164,7 @@ class Program
         }
 
         stopwatch.Stop();
-        Console.WriteLine($"✅ Test data generation completed in {stopwatch.Elapsed.TotalSeconds:F2} seconds");
+        Console.WriteLine($"Test data generation completed in {stopwatch.Elapsed.TotalSeconds:F2} seconds");
     }
     private static string GenerateRandomName()
     {

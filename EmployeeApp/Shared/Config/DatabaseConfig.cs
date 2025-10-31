@@ -14,7 +14,7 @@ namespace EmployeeApp.Shared.Config
 
         public DatabaseConfig()
         {
-            ConnectionString = "Host=localhost;Port=5432;Database=EmployeeDB;Username=postgres;";
+            ConnectionString = "Host=localhost;Port=5432;Database=EmployeeDB;Username=postgres;Password=123456;";
 
             DapperPlusManager.Entity<Employee>()
                 .Table("employees");
